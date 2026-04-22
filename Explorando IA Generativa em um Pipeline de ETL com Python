@@ -1,0 +1,57 @@
+from openai import OpenAI
+
+# Inicializa o cliente da OpenAI
+client = OpenAI()
+
+# Lista de usuários fictícios
+usuarios = [
+    {
+        "nome": "Ana",
+        "idade": 28,
+        "interesse": "tecnologia",
+        "email": "ana@email.com"
+    },
+    {
+        "nome": "Carlos",
+        "idade": 35,
+        "interesse": "esportes",
+        "email": "carlos@email.com"
+    },
+    {
+        "nome": "Mariana",
+        "idade": 22,
+        "interesse": "moda",
+        "email": "mariana@email.com"
+    }
+]
+
+# Função para gerar mensagem com IA
+def gerar_mensagem(usuario):
+    prompt = f"""
+    Crie uma mensagem personalizada, amigável e envolvente para {usuario['nome']},
+    que tem {usuario['idade']} anos e gosta de {usuario['interesse']}.
+    A mensagem deve parecer natural e pode incluir um leve tom de marketing.
+    """
+
+    resposta = client.chat.completions.create(
+        model="gpt-4.1-mini",
+        messages=[
+            {"role": "user", "content": prompt}
+        ]
+    )
+
+    return resposta.choices[0].message.content
+
+# Loop principal
+def main():
+    for usuario in usuarios:
+        try:
+            mensagem = gerar_mensagem(usuario)
+            print(f"Para: {usuario['email']}")
+            print(mensagem)
+            print("-" * 50)
+        except Exception as e:
+            print(f"Erro ao gerar mensagem para {usuario['nome']}: {e}")
+
+if __name__ == "__main__":
+    main()
